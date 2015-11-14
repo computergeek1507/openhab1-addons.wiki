@@ -13,7 +13,7 @@
 
 The Chamberlain MyQ Binding only requires your Chamberlain MyQ Username and Password
 
-Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste all three of these values into your `openhab.cfg` file like so (using _your_ values):
+Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste your username and password into your `openhab.cfg` file like so:
 
     ############################## myq binding ########################################
     #
