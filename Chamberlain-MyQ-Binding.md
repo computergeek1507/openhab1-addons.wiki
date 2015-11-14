@@ -38,8 +38,8 @@ Switch  GarageDoorOpener   "Garage Door Open"                      { myq="170004
 ```
 The DeviceID is needed to config the items and the only way to get your garage door deviceID is to watch the openHAB log messages on startup. You should see a list of all the found deviceID's. If you have multiple garage door openers, all of their deviceID's should show up in the log.
 
-...
+```
 2015-11-08 00:09:04.667 [INFO ] [.b.myq.internal.GarageDoorData] - Chamberlain MyQ Devices:
 2015-11-08 00:09:04.669 [INFO ] [.b.myq.internal.GarageDoorData] - DeviceID: 1700041917 DeviceName: CG0810243E7F DeviceType: GarageDoorOpener Doorstate : 2
-...
+```
 
