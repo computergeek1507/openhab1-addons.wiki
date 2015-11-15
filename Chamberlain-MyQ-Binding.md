@@ -32,17 +32,18 @@ An optional _refresh interval_ setting may also be specified, via the `myq:refre
 
 ## Item configuration
 
-Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will open or close the garage door when the "ON" state is set by the switch. This fuction is ment to mimic a push button switch.
+Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will open or close the garage door when the "ON" state is set by the switch. This function is meant to mimic a push button switch.
 
 ```
 Contact GarageDoor         "Garage Door [MAP(en.map):%s]" <contact>{ myq="1700041917" } 
 String  GarageDoorStatus   "Garage Door Status [%s]"               { myq="1700041917" } 
 Switch  GarageDoorOpener   "Garage Door Open"                      { myq="1700041917", autoupdate="false"}
 ```
-The DeviceID is needed to config the items and the only way to get your garage door deviceID is to watch the openHAB log messages on startup. You should see a list of all the found deviceID's. If you have multiple garage door openers, all of their deviceID's should show up in the log. The deviceID is the value needed for the item configuration.
+The DeviceID is needed to config the items and the only way to get your garage door DeviceID is to watch the openHAB log messages on startup. You should see a list of all the found DeviceID's. If you have multiple garage door openers, all of their DeviceID's should show up in the log. The DeviceID is the value needed for the item configuration.
 
 ```
 2015-11-08 00:09:04.667 [INFO ] [.b.myq.internal.GarageDoorData] - Chamberlain MyQ Devices:
 2015-11-08 00:09:04.669 [INFO ] [.b.myq.internal.GarageDoorData] - DeviceID: 1700041917 DeviceName: CG0810243E7F DeviceType: GarageDoorOpener Doorstate : 2
 ```
 
+Once you determine the garage door DeviceID you can disable the logging by changing: myq:logdevicedata=false
