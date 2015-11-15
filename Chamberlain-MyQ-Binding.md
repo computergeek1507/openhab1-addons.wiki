@@ -20,6 +20,9 @@ Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste
     # Data refresh interval in ms (optional, defaults to 60000)
     # myq:refresh=60000
 
+    # Show Device Data(i.e deviceID) in Log File
+    # myq:logdevicedata=true
+
     # Chamberlain MyQ Username and Password
     # myq:username=
     # myq:password=
@@ -36,7 +39,7 @@ Contact GarageDoor         "Garage Door [MAP(en.map):%s]" <contact>{ myq="170004
 String  GarageDoorStatus   "Garage Door Status [%s]"               { myq="1700041917" } 
 Switch  GarageDoorOpener   "Garage Door Open"                      { myq="1700041917", autoupdate="false"}
 ```
-The DeviceID is needed to config the items and the only way to get your garage door deviceID is to watch the openHAB log messages on startup. You should see a list of all the found deviceID's. If you have multiple garage door openers, all of their deviceID's should show up in the log.
+The DeviceID is needed to config the items and the only way to get your garage door deviceID is to watch the openHAB log messages on startup. You should see a list of all the found deviceID's. If you have multiple garage door openers, all of their deviceID's should show up in the log. The deviceID is the value needed for the item configuration.
 
 ```
 2015-11-08 00:09:04.667 [INFO ] [.b.myq.internal.GarageDoorData] - Chamberlain MyQ Devices:
