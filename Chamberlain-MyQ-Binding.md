@@ -46,4 +46,7 @@ The DeviceID is needed to config the items and the only way to get your garage d
 2015-11-08 00:09:04.669 [INFO ] [.b.myq.internal.GarageDoorData] - DeviceID: 1700041917 DeviceName: CG0810243E7F DeviceType: GarageDoorOpener Doorstate : 2
 ```
 
-Once you determine the garage door DeviceID you can disable the logging by changing: myq:logdevicedata=false
+Once you determine the garage door DeviceID you can disable the logging by changing: 
+```
+myq:logdevicedata=false
+```
