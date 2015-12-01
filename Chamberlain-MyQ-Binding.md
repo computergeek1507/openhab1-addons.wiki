@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [Binding Configuration](#binding-configuration)
 * [Item configuration](#item-configuration)
-* [Known Working Hardware](#working-hardware)
+* [Known Working Hardware](#known-working-hardware)
 
 ## Introduction
 
