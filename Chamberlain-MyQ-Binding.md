@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [Binding Configuration](#binding-configuration)
 * [Item configuration](#item-configuration)
-* [Working Hardware](#working-hardware)
+* [Known Working Hardware](#working-hardware)
 
 ## Introduction
 
@@ -52,7 +52,7 @@ Once you determine the garage door DeviceID you can disable the logging by chang
 myq:logdevicedata=false
 ```
 
-## Working Hardware
+## Known Working Hardware
 
 <table>
   <tr><td>Model: HD950WF</td><td>Chamberlain 1.25 hps Wi-Fi Garage Door Opener</td></tr>
