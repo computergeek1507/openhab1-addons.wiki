@@ -3,6 +3,7 @@
 * [Introduction](#introduction)
 * [Binding Configuration](#binding-configuration)
 * [Item configuration](#item-configuration)
+* [Working Hardware](#working-hardware)
 
 ## Introduction
 
@@ -35,18 +36,25 @@ An optional _refresh interval_ setting may also be specified, via the `myq:refre
 Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will open or close the garage door when the "ON" state is set by the switch. This function is meant to mimic a push button switch.
 
 ```
-Contact GarageDoor         "Garage Door [MAP(en.map):%s]" <contact>{ myq="1700041917" } 
-String  GarageDoorStatus   "Garage Door Status [%s]"               { myq="1700041917" } 
-Switch  GarageDoorOpener   "Garage Door Open"                      { myq="1700041917", autoupdate="false"}
+Contact GarageDoor         "Garage Door [MAP(en.map):%s]" <contact>{ myq="1810905" } 
+String  GarageDoorStatus   "Garage Door Status [%s]"               { myq="1810905" } 
+Switch  GarageDoorOpener   "Garage Door Open"                      { myq="1810905", autoupdate="false"}
 ```
 The DeviceID is needed to config the items and the only way to get your garage door DeviceID is to watch the openHAB log messages on startup. You should see a list of all the found DeviceID's. If you have multiple garage door openers, all of their DeviceID's should show up in the log. The DeviceID is the value needed for the item configuration.
 
 ```
 2015-11-08 00:09:04.667 [INFO ] [.b.myq.internal.GarageDoorData] - Chamberlain MyQ Devices:
-2015-11-08 00:09:04.669 [INFO ] [.b.myq.internal.GarageDoorData] - DeviceID: 1700041917 DeviceName: CG0810243E7F DeviceType: GarageDoorOpener Doorstate : 2
+2015-11-08 00:09:04.669 [INFO ] [.b.myq.internal.GarageDoorData] - DeviceID: 1810905 DeviceName: CG0810243E7F DeviceType: GarageDoorOpener Doorstate : 2
 ```
 
 Once you determine the garage door DeviceID you can disable the logging by changing: 
 ```
 myq:logdevicedata=false
 ```
+
+## Working Hardware
+
+<table>
+  <tr><td>Model: HD950WF</td><td>Chamberlain 1.25 hps Wi-Fi Garage Door Opener</td></tr>
+  <tr><td>Model: WD850KEVG</td><td>Chamberlain 1 hps Garage Door Opener with MyQ Internet Gateway</td></tr>
+</table>
