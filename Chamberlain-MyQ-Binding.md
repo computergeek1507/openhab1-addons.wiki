@@ -57,4 +57,5 @@ myq:logdevicedata=false
 <table>
   <tr><td>Model: HD950WF</td><td>Chamberlain 1.25 hps Wi-Fi Garage Door Opener</td></tr>
   <tr><td>Model: WD850KEVG</td><td>Chamberlain 1 hps Garage Door Opener with MyQ Internet Gateway</td></tr>
+  <tr><td>Model: WD832KEV</td><td>Chamberlain 1/2 hps MyQ Garage Door Opener</td></tr>
 </table>
