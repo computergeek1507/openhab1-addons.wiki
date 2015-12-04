@@ -21,9 +21,6 @@ Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste
     # Data refresh interval in ms (optional, defaults to 60000)
     # myq:refresh=60000
 
-    # Show Device Data(i.e deviceID) in Log File
-    # myq:logdevicedata=true
-
     # Chamberlain MyQ Username and Password
     # myq:username=
     # myq:password=
@@ -45,11 +42,6 @@ The DeviceID is needed to config the items and the only way to get your garage d
 ```
 2015-11-08 00:09:04.667 [INFO ] [.b.myq.internal.GarageDoorData] - Chamberlain MyQ Devices:
 2015-11-08 00:09:04.669 [INFO ] [.b.myq.internal.GarageDoorData] - DeviceID: 1810905 DeviceName: CG0810243E7F DeviceType: GarageDoorOpener Doorstate : 2
-```
-
-Once you determine the garage door DeviceID you can disable the logging by changing: 
-```
-myq:logdevicedata=false
 ```
 
 ## Known Working Hardware
