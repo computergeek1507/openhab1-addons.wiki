@@ -33,11 +33,12 @@ An optional _refresh interval_ setting may also be specified, via the `myq:refre
 Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will open or close the garage door when the "ON" state is set by the switch. This function is meant to mimic a push button switch.
 
 ```
-Contact GarageDoor         "Garage Door [MAP(en.map):%s]" <contact>{ myq="1810905" } 
-String  GarageDoorStatus   "Garage Door Status [%s]"               { myq="1810905" } 
-Switch  GarageDoorOpener   "Garage Door Open"                      { myq="1810905", autoupdate="false"}
+Contact GarageDoor              "Garage Door [MAP(en.map):%s]" <contact>{ myq="0" } 
+String  GarageDoorStatus        "Garage Door Status [%s]"               { myq="0" } 
+Switch  GarageDoorOpener        "Garage Door Open"                      { myq="0", autoupdate="false"}
+Rollershutter GarageDoorShutter "Garage [%s]"                           { myq="0" }
 ```
-The DeviceID is needed to config the items and the only way to get your garage door DeviceID is to watch the openHAB log messages on startup. You should see a list of all the found DeviceID's. If you have multiple garage door openers, all of their DeviceID's should show up in the log. The DeviceID is the value needed for the item configuration.
+The device index is needed to config the items. For people with only one garage door opener the value needs to be set to "0". If you have multiple garage door openers, the device index is based on the order the garage door opener's were added to the MyQ App. 
 
 ```
 2015-11-08 00:09:04.667 [INFO ] [.b.myq.internal.GarageDoorData] - Chamberlain MyQ Devices:
