@@ -16,7 +16,7 @@ The Chamberlain MyQ Binding only requires your Chamberlain MyQ Username and Pass
 
 Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste your username and password into your `openhab.cfg` file like so:
 
-    ############################## myq binding ########################################
+    ############################## Chamberlain MyQ Binding ##############################
     #
     # Data refresh interval in ms (optional, defaults to 60000)
     # myq:refresh=60000
@@ -32,12 +32,22 @@ An optional _refresh interval_ setting may also be specified, via the `myq:refre
 
 Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will open or close the garage door when the "ON" state is set by the switch. This function is meant to mimic a push button switch.
 
+items example:
 ```
-Contact GarageDoor              "Garage Door [MAP(en.map):%s]" <contact>{ myq="0" } 
-String  GarageDoorStatus        "Garage Door Status [%s]"               { myq="0" } 
-Switch  GarageDoorOpener        "Garage Door Open"                      { myq="0", autoupdate="false"}
-Rollershutter GarageDoorShutter "Garage [%s]"                           { myq="0" }
+Switch GarageDoorSwitch         "Garage [%s]" <contact> {myq="0", autoupdate="false"}
+Contact GarageDoorContact       "Garage [%s]" <contact> {myq="0"}
+String GarageDoorString         "Garage [%s]" <contact> {myq="0"}
+Rollershutter GarageDoorShutter "Garage [%s]"           {myq="0"}
 ```
+
+sitemap example:
+```
+Switch item=GarageDoorSwitch mappings=[ON="PUSH"]
+Text item=GarageDoorString
+Switch item=GarageDoorContact
+Switch item=GarageDoorShutter
+```
+
 The device index is needed to config the items. For people with only one garage door opener the value needs to be set to "0". If you have multiple garage door openers, the device index is based on the order the garage door opener's were added to the MyQ App. 
 
 ```
