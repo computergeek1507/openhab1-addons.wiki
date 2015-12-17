@@ -21,20 +21,26 @@ Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste
     # Data refresh interval in ms (optional, defaults to 60000)
     # myq:refresh=60000
 
+    # Timeout for HTTP requests (optional, defaults to 5000)
+    # myq:timeout=5000
+
     # Chamberlain MyQ Username and Password
     # myq:username=
     # myq:password=
 
-An optional _refresh interval_ setting may also be specified, via the `myq:refresh` parameter, and defaults to a polling rate of one call per every 60000ms (one minute).
+    # Application ID for the MyQ API (optional, only recommended if existing id ceases to work)
+    # myq:appId=JVM/G9Nwih5BwKgNCjLxiFUQxQijAebyyg8QUHr7JOrP+tuPb8iHfRHKwTmDzHOu
+
+Optional settings refresh interval, HTTP request timeout, and Application ID may also be specified. Refresh interval can be changed via the `refresh` parameter, and defaults to a polling rate of one call per every 60000ms (one minute). HTTP request timeout ('timeout') defaults to 5000ms or 5 seconds. Application ID ('appId') is used to access the the MyQ API. This should not every be changed unless the current id stops working. Changing the id could override the included default id and could prevent new versions of the binding from working in the future. It is recommended you do not change the id unless you understand how it fully works. 
 
 
 ## Item configuration
 
-Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will open or close the garage door when the "ON" state is set by the switch. This function is meant to mimic a push button switch.
+Three Item Types are supported with this binding. Contact type will display if you garage door is open or closed. String type will display the state from the MYQ API "Open|Closed|Opening|Closing|Partially Open/Closed". Switch type will will  "ON" state for open or partially open/closed  and "OFF" state for closed. Turning the switch ON will open the door and turning the switch OFF will close the door.
 
 items example:
 ```
-Switch GarageDoorSwitch         "Garage [%s]" <contact> {myq="0", autoupdate="false"}
+Switch GarageDoorSwitch         "Garage [%s]" <contact> {myq="0"}
 Contact GarageDoorContact       "Garage [%s]" <contact> {myq="0"}
 String GarageDoorString         "Garage [%s]" <contact> {myq="0"}
 Rollershutter GarageDoorShutter "Garage [%s]"           {myq="0"}
@@ -42,9 +48,9 @@ Rollershutter GarageDoorShutter "Garage [%s]"           {myq="0"}
 
 sitemap example:
 ```
-Switch item=GarageDoorSwitch mappings=[ON="PUSH"]
+Switch item=GarageDoorSwitch
 Text item=GarageDoorString
-Switch item=GarageDoorContact
+Text item=GarageDoorContact
 Switch item=GarageDoorShutter
 ```
 
