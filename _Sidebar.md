@@ -193,6 +193,7 @@
 * [[Waterkotte EcoTouch Heatpump Binding|Waterkotte-EcoTouch-Heat-Pump-Binding]]
 * [[Weather Binding|Weather-Binding]]
 * [[Wemo Binding|Wemo-Binding]]
+* [[Wink Binding|Wink-Binding]]
 * [[Withings Binding|Withings-Binding]]
 * [[XBMC Binding|XBMC-Binding]]
 * [[xPL Binding|xPL-Binding]]
