@@ -27,7 +27,7 @@ Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste
     # wink:username=
     # wink:password=
 
-Optional settings refresh interval, HTTP request timeout, and Application ID may also be specified. Refresh interval can be changed via the `refresh` parameter, and defaults to a polling rate of one call per every 60000ms (one minute). HTTP request timeout ('timeout') defaults to 5000ms or 5 seconds.
+Optional settings refresh interval, HTTP request timeout, and Application ID may also be specified. Refresh interval can be changed via the `refresh` parameter, and defaults to a polling rate of one call per every 60000ms (one minute). HTTP request timeout (`timeout`) defaults to 5000ms or 5 seconds.
 
 ## Item configuration
 
@@ -41,7 +41,7 @@ Dimmer  GEBulbBrightness     "GE Bulb Brightness"    { wink="GE Link Bulb:bright
 Switch  GEBulbPowered        "GE Bulb Powered"       { wink="GE Link Bulb:powered"    }
 Switch  GEBulbConnection     "GE Bulb Connection"    { wink="GE Link Bulb:connection" }
 ```
-The Lock device attributes supported are : connection, locked, vacation_mode, auto_lock_enabled, and beeper_enabled. I have not tried them out so they may not work.
+The Lock device attributes supported are :`connection`, `locked`, `vacation_mode`, `auto_lock_enabled`, and `beeper_enabled`. I have not tried them out so they may not work.
 
 ## Working Hardware
 
