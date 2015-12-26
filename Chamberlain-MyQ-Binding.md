@@ -25,8 +25,8 @@ Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste
     # myq:timeout=5000
 
     # Chamberlain MyQ Username and Password
-    # myq:username=
-    # myq:password=
+    myq:username=email@server.com
+    myq:password=password123
 
     # Application ID for the MyQ API (optional, only recommended if existing id ceases to work)
     # myq:appId=JVM/G9Nwih5BwKgNCjLxiFUQxQijAebyyg8QUHr7JOrP+tuPb8iHfRHKwTmDzHOu
