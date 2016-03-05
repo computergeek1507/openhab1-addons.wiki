@@ -42,13 +42,16 @@ Three Item Types are supported with this binding. Contact type will display if y
 
 items example:
 ```
-Switch GarageDoorSwitch         "Garage Door Open"           {myq="0"}
-Contact GarageDoorContact       "Garage Door [%s]" <contact> {myq="0"}
-String GarageDoorString         "Garage Door [%s]"           {myq="0"}
-Rollershutter GarageDoorShutter "Garage Door Open"           {myq="0"}
-String  GarageDoorCustomerName  "Garage Door Name [%s]"      { myq="0#customerName" }
-String  GarageDoorDesc          "Garage Door Desc [%s]"      { myq="0#desc" }
-String  GarageDoorOnline        "Garage Door Online [%s]"    { myq="0#online" }
+Switch GarageDoorSwitch         "Garage Door Open"                      {myq="0"}
+Contact GarageDoorContact       "Garage Door [%s]" <contact>            {myq="0"}
+String GarageDoorString         "Garage Door [%s]"                      {myq="0"}
+Rollershutter GarageDoorShutter "Garage Door Open"                      {myq="0"}
+String  GarageDoorCustomerName  "Garage Door Name [%s]"                 { myq="0#customerName" }
+String  GarageDoorDesc          "Garage Door Desc [%s]"                 { myq="0#desc" }
+String  GarageDoorOnline        "Garage Door Online [%s]"               { myq="0#online" }
+String  GarageDoorDeviceId      "Garage Door Device Id [%s]"            { myq="0#MyQDeviceId" }
+String  GarageDoorDeviceType    "Garage Door DeviceType [%s]"           { myq="0#MyQDeviceTypeName" }
+String  GarageDoorSerialNumber  "Garage Door SerialNumber [%s]"         { myq="0#SerialNumber" }
 ```
 
 sitemap example:
@@ -60,6 +63,9 @@ Switch item= GarageDoorShutter
 Text item=   GarageDoorCustomerName
 Text item=   GarageDoorDesc
 Text item=   GarageDoorOnline
+Text item=   GarageDoorDeviceId
+Text item=   GarageDoorDeviceType
+Text item=   GarageDoorSerialNumber
 ```
 
 The device index is needed to config the items. For people with only one garage door opener the value needs to be set to "0". If you have multiple garage door openers, the device index is based on the order the garage door opener's were added to the MyQ App. 
