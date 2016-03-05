@@ -1,3 +1,5 @@
+_**Note:** This Binding is available in 1.8 and later releases._
+
 ## Table of Contents
 
 * [Introduction](#introduction)
@@ -25,13 +27,13 @@ Edit the file `openhab.cfg` located in `${openhab_home}/configurations/`.  Paste
     # myq:timeout=5000
 
     # Chamberlain MyQ Username and Password
-    myq:username=email@server.com
+    myq:username=email@website.com
     myq:password=password123
 
     # Application ID for the MyQ API (optional, only recommended if existing id ceases to work)
     # myq:appId=JVM/G9Nwih5BwKgNCjLxiFUQxQijAebyyg8QUHr7JOrP+tuPb8iHfRHKwTmDzHOu
 
-Optional settings refresh interval, HTTP request timeout, and Application ID may also be specified. Refresh interval can be changed via the `refresh` parameter, and defaults to a polling rate of one call per every 60000ms (one minute). HTTP request timeout ('timeout') defaults to 5000ms or 5 seconds. Application ID ('appId') is used to access the the MyQ API. This should not every be changed unless the current id stops working. Changing the id overrides the included default id and could prevent new versions of the binding from working in the future. It is recommended you do not change the id unless you understand how it fully works. 
+Optional settings refresh interval, HTTP request timeout, and Application ID may also be specified. Refresh interval can be changed via the `refresh` parameter, and defaults to a polling rate of one call per every 60000ms (one minute). HTTP request timeout ('timeout') defaults to 5000ms or 5 seconds. Application ID ('appId') is used to access the the MyQ API. This should not every be changed unless the current id stops working. Changing the id overrides the included default id and could prevent new versions of the binding from working in the future. It is recommended you do not change the id unless you understand how the binding internal logic works and how/what could stop working. 
 
 
 ## Item configuration
@@ -40,18 +42,24 @@ Three Item Types are supported with this binding. Contact type will display if y
 
 items example:
 ```
-Switch GarageDoorSwitch         "Garage [%s]" <contact> {myq="0"}
-Contact GarageDoorContact       "Garage [%s]" <contact> {myq="0"}
-String GarageDoorString         "Garage [%s]" <contact> {myq="0"}
-Rollershutter GarageDoorShutter "Garage [%s]"           {myq="0"}
+Switch GarageDoorSwitch         "Garage Door Open"           {myq="0"}
+Contact GarageDoorContact       "Garage Door [%s]" <contact> {myq="0"}
+String GarageDoorString         "Garage Door [%s]"           {myq="0"}
+Rollershutter GarageDoorShutter "Garage Door Open"           {myq="0"}
+String  GarageDoorCustomerName  "Garage Door Name [%s]"      { myq="0#customerName" }
+String  GarageDoorDesc          "Garage Door Desc [%s]"      { myq="0#desc" }
+String  GarageDoorOnline        "Garage Door Online [%s]"    { myq="0#online" }
 ```
 
 sitemap example:
 ```
-Switch item=GarageDoorSwitch
-Text item=GarageDoorString
-Text item=GarageDoorContact
-Switch item=GarageDoorShutter
+Switch item= GarageDoorSwitch
+Text item=   GarageDoorString
+Text item=   GarageDoorContact
+Switch item= GarageDoorShutter
+Text item=   GarageDoorCustomerName
+Text item=   GarageDoorDesc
+Text item=   GarageDoorOnline
 ```
 
 The device index is needed to config the items. For people with only one garage door opener the value needs to be set to "0". If you have multiple garage door openers, the device index is based on the order the garage door opener's were added to the MyQ App. 
